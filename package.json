@@ -1,0 +1,13 @@
+
+{
+  "name": "arena-de-batalha-2",
+  "version": "1.0.0",
+  "description": "Jogo Arena de Batalha 2.0",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
