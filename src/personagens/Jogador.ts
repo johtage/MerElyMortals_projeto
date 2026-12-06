@@ -68,7 +68,7 @@ export class Jogador{
         if(valor <= 0){
             return;
         }
-        this._vida = Math.min(100, this._vida + valor);
+        this._vida = Math.min(100, this._vida + this.filtrarRecuperacao(valor));
     }
 
 
@@ -95,11 +95,20 @@ export class Jogador{
 
     protected causarDano(alvo: Jogador, dano: number): void{
         let danoFinal = dano;
-        for(const e of this._efeitos){
-            danoFinal = e.modificarDano(danoFinal);
+        for(const efeito of this._efeitos){
+            danoFinal = efeito.modificarDano(danoFinal);
         }
         alvo.receberDano(danoFinal);
     
+    }
+
+
+    protected filtrarRecuperacao(valor: number): number{
+        let recuperacao = valor;
+        for(const efeito of this._efeitos){
+            recuperacao = efeito.modificarRecuperacao(recuperacao);
+        }
+        return recuperacao;
     }
 
 

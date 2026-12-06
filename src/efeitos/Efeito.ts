@@ -1,3 +1,5 @@
+import { Jogador } from "../personagens/Jogador";
+
 export class Efeito{
     private _nome: string;
     private _duracao: number;
@@ -21,12 +23,19 @@ export class Efeito{
     modificarDano(valor: number): number{
         return valor;
     }
+    modificarRecuperacao(valor: number): number{
+        return valor;
+    }
+
+
     consumirDuracao(): void{
         this._duracao = Math.max(0, this._duracao - 1);
     }
+
     expirou(): boolean{
         return this._duracao === 0
     }
+
     aumentarDuracao(valor: number): number{
         if(valor <= 0){
             return this._duracao;
