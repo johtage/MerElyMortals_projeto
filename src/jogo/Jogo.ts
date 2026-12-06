@@ -17,6 +17,16 @@ export class Jogo{
         return true;
     }
 
+    // incluir(jogador: Jogador): void{
+    //     for(const j of this._jogadores){
+    //         if(j.id === jogador.id){
+    //             throw new JogadorDuplicadoError(j.id);
+    //         }
+    //     }
+    //     this._jogadores.push(jogador);
+    // }
+
+
 
     consultar(id: number): Jogador | null{
         for(let i = 0; i < this._jogadores.length; i++){
@@ -36,6 +46,14 @@ export class Jogo{
         this._jogadores.splice(posicao, 1);
         return true;
     }
+
+    // excluir(id: number): void{
+    //     const posicao = this._jogadores.findIndex(j => j.id === id);
+    //     if(posicao === -1){
+    //         throw new JogadorInexistenteError(id);
+    //     }
+    //     this._jogadores.splice(posicao, 1);
+    // }
 
 
     listarJogadoresVivos(): Jogador[]{
@@ -70,6 +88,23 @@ export class Jogo{
         atacante.finalizarAcao();
     }
 
+    // batalhar(idAtacante: number, idAdversario: number): void{
+    //     const atacante = this.consultar(idAtacante);
+    //     const adversario = this.consultar(idAdversario);
+
+    //     if(atacante === null || adversario === null){
+    //         throw new BatalhaInvalidaError();
+    //     }
+    //     if(atacante.id === adversario.id){
+    //         throw new BatalhaInvalidaError();
+    //     }
+    //     if(!atacante.estaVivo() || !adversario.estaVivo()){
+    //         throw new BatalhaInvalidaError();          
+    //     }
+    //     atacante.atacar(adversario);
+    //     atacante.finalizarAcao();
+    // }
+
 
     recuperarMana(id: number, valor: number): void{
         const jogador = this.consultar(id);
@@ -90,5 +125,27 @@ export class Jogo{
             }
         }
         return maisForte;
+    }
+}
+
+
+class JogadorDuplicadoError extends Error {
+    constructor(id: number) {
+        super(`Erro ! Jogador com id ${id} já está cadastrado.`);
+        this.name = "JogadorDuplicadoError";
+    }
+}
+
+class JogadorInexistenteError extends Error {
+    constructor(id: number) {
+        super(`Erro ! Jogador com id ${id} não foi encontrado.`);
+        this.name = "JogadorInexistenteError";
+    }
+}
+
+class BatalhaInvalidaError extends Error {
+    constructor() {
+        super(`Erro ! Batalha inválida.`);
+        this.name = "BatalhaInvalidaError";
     }
 }

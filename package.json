@@ -1,6 +1,7 @@
 
 {
   "name": "arena-de-batalha-2",
+  "type": "module",
   "version": "1.0.0",
   "description": "Jogo Arena de Batalha 2.0",
   "scripts": {
