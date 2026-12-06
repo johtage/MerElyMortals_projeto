@@ -66,7 +66,13 @@ export class Jogo{
         if(!atacante.estaVivo() || !adversario.estaVivo()){
             return;            
         }
-        atacante.atacar(adversario);
+        if(!adversario.esquivar()){
+            atacante.atacar(adversario);
+        }
+        else{
+            atacante.aoErrar();
+        }
+
         atacante.finalizarAcao();
     }
 
