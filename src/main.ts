@@ -1,8 +1,8 @@
 
-console.log("Arena de Batalha 2.0 iniciada!");
+console.log("Merely Mortals");
 
 const titulo = document.querySelector("h1");
 
 if (titulo) {
-    titulo.textContent = "Arena de Batalha 2.0";
+    titulo.textContent = "Merely Mortals";
 }

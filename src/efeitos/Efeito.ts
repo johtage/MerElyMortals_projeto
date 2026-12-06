@@ -21,11 +21,17 @@ export class Efeito{
     modificarDano(valor: number): number{
         return valor;
     }
-    consumir(): void{
+    consumirDuracao(): void{
         this._duracao = Math.max(0, this._duracao - 1);
     }
     expirou(): boolean{
         return this._duracao === 0
+    }
+    aumentarDuracao(valor: number): number{
+        if(valor <= 0){
+            return this._duracao;
+        }
+        return this._duracao = Math.min(3, this._duracao + valor);
     }
 
 }
