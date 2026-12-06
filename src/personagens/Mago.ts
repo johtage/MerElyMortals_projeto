@@ -34,8 +34,8 @@ export class Mago extends Jogador{
         if(valor <= 0){
             return;
         }
-        
-        this._mana = Math.min(100, this._mana + valor);
+
+        this._mana = Math.min(100, this._mana + this.filtrarRecuperacao(valor));
     }
 
     }

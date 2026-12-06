@@ -1,21 +1,22 @@
-import {Jogador} from "../pesonagens/Jogador"
+import {Jogador} from "../personagens/Jogador"
 import {Guerreiro} from "../personagens/Guerreiro"
 import {Mago} from "../personagens/Mago"
+
 
 export class Jogo{
     private _jogadores: Jogador[] = [];
 
+
     incluir(jogador: Jogador): boolean{
-        
         for(const j of this._jogadores){
             if(j.id === jogador.id){
                 return false;
             }
         }
-
         this._jogadores.push(jogador);
         return true;
     }
+
 
     consultar(id: number): Jogador | null{
         for(let i = 0; i < this._jogadores.length; i++){
@@ -26,6 +27,7 @@ export class Jogo{
         return null
     }
 
+
     excluir(id: number): boolean{
         const posicao = this._jogadores.findIndex(j => j.id === id);
         if(posicao === -1){
@@ -35,9 +37,9 @@ export class Jogo{
         return true;
     }
 
+
     listarJogadoresVivos(): Jogador[]{
         const jogadoresVivos: Jogador[] = [];
-        
         for(const j of this._jogadores){
             if(j.estaVivo()){
                 jogadoresVivos.push(j);
@@ -46,14 +48,15 @@ export class Jogo{
         return jogadoresVivos;
     }
 
+
     contarJogadoresVivos(): number{
         return this.listarJogadoresVivos().length;
     }
 
+
     batalhar(idAtacante: number, idAdversario: number): void{
         const atacante = this.consultar(idAtacante);
         const adversario = this.consultar(idAdversario);
-        
         if(atacante === null || adversario === null){
             return;
         }
@@ -64,19 +67,20 @@ export class Jogo{
             return;            
         }
         atacante.atacar(adversario);
+        atacante.finalizarAcao();
     }
+
 
     recuperarMana(id: number, valor: number): void{
         const jogador = this.consultar(id);
-
         if (jogador instanceof Mago && jogador.estaVivo()){
             jogador.recuperarMana(valor);
         }
     }
+    
 
     consultarMaisForte(): Jogador | null{
         let maisForte: Jogador | null = null
-
         for(const j of this._jogadores){
             if(!j.estaVivo()){
                 continue;

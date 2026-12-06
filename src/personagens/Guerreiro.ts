@@ -26,6 +26,6 @@ export class Guerreiro extends Jogador{
 
     override atacar(alvo: Jogador): void{
         super.atacar(alvo);
-        alvo.receberDano(this.bonusAtaque);
+        this.causarDano(alvo, this.bonusAtaque);
     }
 }

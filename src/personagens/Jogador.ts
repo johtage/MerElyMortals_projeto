@@ -1,8 +1,10 @@
+import { Efeito } from "../efeitos/Efeito";
 export class Jogador{
     private _id: number;
     private _nome: string;
     private _vida: number;
     private _forcaAtaque: number;
+    private _efeitos: Efeito[] = [];
 
 
     constructor(id: number, nome: string, vida: number, forcaAtaque: number){
@@ -15,7 +17,6 @@ export class Jogador{
         }
         this.validarNome(nome);
 
-    // inicializacao dos atributos
         this._id = id;
         this._nome = nome;
         this._vida = vida;
@@ -39,11 +40,13 @@ export class Jogador{
         return this._forcaAtaque
     }
 
+
 //libera alteracao no atributo nome, se for válido
     set nome(novoNome: string){
         this.validarNome(novoNome);
         this._nome = novoNome;
     }
+
 
 //metodos
     validarNome(nome: string){
@@ -52,6 +55,7 @@ export class Jogador{
         }
     }
 
+
     receberDano(valor: number): void{
         if(valor <= 0){
             return;
@@ -59,19 +63,60 @@ export class Jogador{
         this._vida = Math.max(0, this._vida - valor);   
     }
 
+
     recuperarVida(valor: number): void{
         if(valor <= 0){
             return;
         }
-        this._vida = Math.min(100, this._vida + valor);
+        this._vida = Math.min(100, this._vida + this.filtrarRecuperacao(valor));
     }
+
 
     estaVivo(): boolean{
         return this._vida > 0;
     }
 
+
     atacar(alvo: Jogador): void{
-        alvo.receberDano(this._forcaAtaque);
+        this.causarDano(alvo, this._forcaAtaque);
+    }
+
+
+    aplicarEfeito(efeito: Efeito): void{
+        for(const e of this._efeitos){
+            if(e.nome === efeito.nome && !e.expirou()){    
+                e.aumentarDuracao(efeito.duracao);
+                return;
+            }
+        }
+        this._efeitos.push(efeito);
+    }
+
+
+    protected causarDano(alvo: Jogador, dano: number): void{
+        let danoFinal = dano;
+        for(const efeito of this._efeitos){
+            danoFinal = efeito.modificarDano(danoFinal);
+        }
+        alvo.receberDano(danoFinal);
+    
+    }
+
+
+    protected filtrarRecuperacao(valor: number): number{
+        let recuperacao = valor;
+        for(const efeito of this._efeitos){
+            recuperacao = efeito.modificarRecuperacao(recuperacao);
+        }
+        return recuperacao;
+    }
+
+
+    finalizarAcao(): void{
+        for(const e of this._efeitos){
+            e.consumirDuracao();
+        }
+        this._efeitos = this._efeitos.filter(e => !e.expirou());
     }
 
 }
