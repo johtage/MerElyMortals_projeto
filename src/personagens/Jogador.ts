@@ -85,7 +85,7 @@ export class Jogador{
     aplicarEfeito(efeito: Efeito): void{
         for(const e of this._efeitos){
             if(e.nome === efeito.nome && !e.expirou()){    
-                e.aumentarDuracao(efeito.duracao);
+                e.renovarDuracao(efeito.duracao);
                 return;
             }
         }
@@ -114,9 +114,13 @@ export class Jogador{
 
     finalizarAcao(): void{
         for(const e of this._efeitos){
+            e.aoAtacar(this);
             e.consumirDuracao();
         }
         this._efeitos = this._efeitos.filter(e => !e.expirou());
     }
 
+
+    esquivar(): boolean{ return false; }
+    aoErrar(): void { return; }
 }

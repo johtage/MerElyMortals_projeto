@@ -13,21 +13,16 @@ export class Duelista extends Jogador{
         this._combo = 0;
     }
 
-    get combo(){ return this._combo; }
+    get combo(): number{ return this._combo; }
 
     override atacar(alvo: Jogador): void {
         super.atacar(alvo);
         this.causarDano(alvo, this._combo);
-        this._combo = Math.min(Duelista.COMBO, this._combo + 1)
+        this._combo = Math.min(Duelista.COMBO, this._combo + 2)
     }
 
     override esquivar(): boolean {
-        if(this._sorteio() < Duelista.CHANCE){
-            return true;
-        }
-        else{
-            return super.esquivar()
-        }
+        return this._sorteio() < Duelista.CHANCE
     }
 
     override aoErrar(): void {

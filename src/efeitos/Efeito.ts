@@ -1,4 +1,4 @@
-import { Jogador } from "../personagens/Jogador";
+import type { Jogador } from "../personagens/Jogador";
 
 export class Efeito{
     private _nome: string;
@@ -36,11 +36,14 @@ export class Efeito{
         return this._duracao === 0
     }
 
-    aumentarDuracao(valor: number): number{
-        if(valor <= 0){
-            return this._duracao;
+    renovarDuracao(novaDuracao: number): void{
+        if(novaDuracao <= 0){
+            return;
         }
-        return this._duracao = Math.min(3, this._duracao + valor);
+        this._duracao = Math.max(this._duracao, novaDuracao);
+    }
+    aoAtacar(portador: Jogador): void{
+        return;
     }
 
 }
