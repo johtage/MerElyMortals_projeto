@@ -98,3 +98,25 @@ export class Jogo{
         return maisForte;
     }
 }
+
+class JogadorDuplicadoError extends Error {
+    constructor(id: number) {
+        super(`Erro ! Jogador com id ${id} já está cadastrado.`);
+        this.name = "JogadorDuplicadoError";
+    }
+}
+
+class JogadorInexistenteError extends Error {
+    constructor(id: number) {
+        super(`Erro ! Jogador com id ${id} não foi encontrado.`);
+        this.name = "JogadorInexistenteError";
+    }
+}
+
+class BatalhaInvalidaError extends Error {
+    constructor() {
+        super(`Erro ! Batalha inválida.`);
+        this.name = "BatalhaInvalidaError";
+    }
+}
+

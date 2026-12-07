@@ -1,8 +1,9 @@
 
 {
-  "name": "MERELY MORTALS",
+  "name": "arena-de-batalha-2",
+  "type": "module",
   "version": "1.0.0",
-  "description": "MERELY MORTALS",
+  "description": "Jogo Arena de Batalha 2.0",
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch"
