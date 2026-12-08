@@ -6,7 +6,8 @@
   "description": "Jogo Arena de Batalha 2.0",
   "scripts": {
     "build": "tsc",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "test": "tsc && node dist/testes/testes.js"
   },
   "devDependencies": {
     "typescript": "^5.0.0"
