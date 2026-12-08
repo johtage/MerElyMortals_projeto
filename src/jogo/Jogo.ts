@@ -54,6 +54,7 @@ export class Jogo{
     }
 
 
+    // ---------- Modo DUELO  ----------
     batalhar(idAtacante: number, idAdversario: number): void{
         const atacante = this.consultar(idAtacante);
         const adversario = this.consultar(idAdversario);
@@ -66,14 +67,32 @@ export class Jogo{
         if(!atacante.estaVivo() || !adversario.estaVivo()){
             return;            
         }
-        if(!adversario.esquivar()){
-            atacante.atacar(adversario);
-        }
-        else{
-            atacante.aoErrar();
-        }
+        this.executarTurno(atacante, adversario, false);
+    }
 
-        atacante.finalizarAcao();
+
+    // ---------- Modo DUELO (com exceções) ----------
+    // Dois jogadores se enfrentam, alternando ataques normais até um cair.
+    // Retorna o relato da batalha para a interface exibir.
+    duelar(idA: number, idB: number, limiteRodadas: number = 100): string[]{
+        return this.conduzirDuelo(idA, idB, false, limiteRodadas);
+    }
+
+
+    // Uma única ação do duelo, para a interface avançar turno a turno (botão "Atacar").
+    duelarTurno(idAtacante: number, idAdversario: number): string{
+        const atacante = this.obterJogador(idAtacante);
+        const adversario = this.obterJogador(idAdversario);
+        this.validarDuelo(atacante, adversario);
+        return this.executarTurno(atacante, adversario, false);
+    }
+
+
+    // ---------- Modo AUTOMÁTICO ----------
+    // É um duelo, mas cada jogador escolhe a ação sozinho (agirAutomatico),
+    // por exemplo o Mago recupera mana quando está sem. Bom para testes.
+    batalharAutomatico(idA: number, idB: number, limiteRodadas: number = 100): string[]{
+        return this.conduzirDuelo(idA, idB, true, limiteRodadas);
     }
 
 
@@ -97,26 +116,94 @@ export class Jogo{
         }
         return maisForte;
     }
+
+
+    // ---------- Apoio (privados) ----------
+    private obterJogador(id: number): Jogador{
+        const jogador = this.consultar(id);
+        if(jogador === null){
+            throw new JogadorInexistenteError(id);
+        }
+        return jogador;
+    }
+
+
+    private validarDuelo(a: Jogador, b: Jogador): void{
+        if(a.id === b.id){
+            throw new BatalhaInvalidaError("Um jogador não pode lutar contra si mesmo.");
+        }
+        if(!a.estaVivo() || !b.estaVivo()){
+            throw new BatalhaInvalidaError("Os dois jogadores precisam estar vivos.");
+        }
+    }
+
+
+    // Base compartilhada pelo duelo e pelo modo automático (evita duplicação).
+    private conduzirDuelo(idA: number, idB: number, automatico: boolean, limiteRodadas: number): string[]{
+        const a = this.obterJogador(idA);
+        const b = this.obterJogador(idB);
+        this.validarDuelo(a, b);
+
+        const log: string[] = [];
+        for(let rodada = 1; rodada <= limiteRodadas && a.estaVivo() && b.estaVivo(); rodada++){
+            log.push(this.executarTurno(a, b, automatico));
+            if(a.estaVivo() && b.estaVivo()){
+                log.push(this.executarTurno(b, a, automatico));
+            }
+        }
+        log.push(this.resumirResultado(a, b));
+        return log;
+    }
+
+
+    // Turno único usado por TODOS os modos: valida alcance, esquiva, ataque e efeitos.
+    private executarTurno(atacante: Jogador, alvo: Jogador, automatico: boolean): string{
+        let mensagem: string;
+        if(alvo.esquivar()){
+            atacante.aoErrar();
+            mensagem = `${alvo.nome} esquivou do ataque de ${atacante.nome}!`;
+        }
+        else if(automatico){
+            mensagem = atacante.agirAutomatico(alvo);
+        }
+        else{
+            const vidaAntes = alvo.vida;
+            atacante.atacar(alvo);
+            mensagem = `${atacante.nome} atacou ${alvo.nome} e causou ${vidaAntes - alvo.vida} de dano.`;
+        }
+        atacante.finalizarAcao();
+        return mensagem;
+    }
+
+
+    private resumirResultado(a: Jogador, b: Jogador): string{
+        if(a.estaVivo() && !b.estaVivo()){
+            return `${a.nome} venceu a batalha!`;
+        }
+        if(b.estaVivo() && !a.estaVivo()){
+            return `${b.nome} venceu a batalha!`;
+        }
+        return "A batalha terminou sem vencedor (limite de rodadas atingido).";
+    }
 }
 
-class JogadorDuplicadoError extends Error {
+export class JogadorDuplicadoError extends Error {
     constructor(id: number) {
         super(`Erro ! Jogador com id ${id} já está cadastrado.`);
         this.name = "JogadorDuplicadoError";
     }
 }
 
-class JogadorInexistenteError extends Error {
+export class JogadorInexistenteError extends Error {
     constructor(id: number) {
         super(`Erro ! Jogador com id ${id} não foi encontrado.`);
         this.name = "JogadorInexistenteError";
     }
 }
 
-class BatalhaInvalidaError extends Error {
-    constructor() {
-        super(`Erro ! Batalha inválida.`);
+export class BatalhaInvalidaError extends Error {
+    constructor(motivo: string = "Batalha inválida.") {
+        super(`Erro ! ${motivo}`);
         this.name = "BatalhaInvalidaError";
     }
 }
-

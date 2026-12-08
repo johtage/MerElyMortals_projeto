@@ -38,4 +38,12 @@ export class Mago extends Jogador{
         this._mana = Math.min(100, this._mana + this.filtrarRecuperacao(valor));
     }
 
+    // modo automático: sem mana, o mago recupera antes de atacar
+    override agirAutomatico(alvo: Jogador): string {
+        if(this.mana < 10){
+            this.recuperarMana(20);
+            return `${this.nome} concentrou-se e recuperou mana (${this.mana}).`;
+        }
+        return super.agirAutomatico(alvo);
     }
+}
