@@ -48,7 +48,7 @@ const CLASSES: InfoClasse[] = [
         nome: "Guerreiro",
         imagem: "imagens/guerreiro.png",
         vidaBase: 100,
-        ataqueBase: 15,
+        ataqueBase: 20,
         descricao: "Soma bônus de ataque adicional em cada golpe desferido contra o oponente.",
         criar: (id, nome) => new Guerreiro(id, nome, 100, 20, 5),
     },
