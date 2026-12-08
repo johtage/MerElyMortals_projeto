@@ -101,6 +101,12 @@ export class Jogo{
         if (jogador instanceof Mago && jogador.estaVivo()){
             jogador.recuperarMana(valor);
         }
+
+        if (!(jogador as Mago)) {
+            throw new InstanciaInvalidaError(id, 'Mago');
+        }
+
+        
     }
     
 
@@ -205,5 +211,12 @@ export class BatalhaInvalidaError extends Error {
     constructor(motivo: string = "Batalha inválida.") {
         super(`Erro ! ${motivo}`);
         this.name = "BatalhaInvalidaError";
+    }
+}
+
+export class InstanciaInvalidaError extends Error {
+    constructor(id: number, nome_instancia: string) {
+        super(`Erro ! Jogador id ${id} não é da instância ${nome_instancia}.`);
+        this.name = "InstanciaInvalidaError";
     }
 }
