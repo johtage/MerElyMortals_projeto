@@ -23,14 +23,13 @@ Merely Mortals é uma arena de batalha por turnos feita em TypeScript, HTML e CS
 
 ### Jogadores
 
-**Classe**	  **Vida**	**Ataque**	**Mecânica**
-**Guerreiro**   100	    20	   Soma um bônus de ataque (+5) em cada golpe.
-**Mago**	      100     15	   Começa com 50 de mana. Com 10 de mana ou mais ataca duas vezes e gasta 10; sem mana ataca uma vez. Pode recuperar
-mana.
-**Duelista**    100	    20     Cada golpe aumenta o combo (+2, máximo 10), que soma dano. tem 25% de chance de esquivar. Perde combo ao receber dano ou errar.
-**Ladino**	    100	    20	   40% de chance de aplicar Sangramento (5 de dano por turno do alvo, por 3 turnos).
-**Majin**	      100	    20	   Após atacar um alvo vivo, 30% de chance de aplicar Amedrontar ou Corrupção por 3 turnos.
-
+| Classe | Vida | Ataque | Mecânica |
+| :--- | :---: | :---: | :--- |
+| Guerreiro | 100 | 20 | Soma um bônus de ataque (+5) em cada golpe. |
+| Mago | 100 | 15 | Começa com 50 de mana. Com 10 de mana ou mais ataca duas vezes e gasta 10; sem mana ataca uma vez. Pode recuperar mana. |
+| Duelista | 100 | 20 | Cada golpe aumenta o combo (+2, máximo 10), que soma dano. Tem 25% de chance de esquivar. Perde o combo ao receber dano ou errar. |
+| Ladino | 100 | 20 | 40% de chance de aplicar Sangramento (5 de dano por turno do alvo, por 3 turnos). |
+| Majin | 100 | 20 | Após atacar um alvo vivo, 30% de chance de aplicar Amedrontar ou Corrupção por 3 turnos. |
 ### Modos de Batalha
 
 1) **DUELO POR TURNOS:** os dois jogadores alternam ações (Atacar ou Recuperar Vida; o Mago também pode Recuperar Mana) até um cair.
