@@ -544,3 +544,10 @@ button:disabled {
     border-left: 3px solid var(--verde);
     font-weight: 700;
 }
+
+.logo-simbolo {
+    display: block;
+    margin: 0 auto 12px;
+    height: 140px;
+    width: auto;
+}
