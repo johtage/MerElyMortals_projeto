@@ -1,0 +1,117 @@
+@startuml MerelyMortals
+
+class Jogador {
+    -id: number
+    -nome: string
+    -vida: number
+    -forcaAtaque: number
+    -efeitos: Efeito
+    -vitorias: number
+    -derrotas: number
+
+    +getd(): number
+    +getNome(): string
+    +getVida(): number
+    +getForcaAtaque(): number
+    +getVitorias(): number
+    +setNome(): void
+    +aoErrar(): void
+    +esquivar(): void
+    +agirAutomatico(): string
+    +registrarVitorias(): number
+    #causarDano(): void
+    +atacar(): void
+    +recuperarVida(): void
+    +validsrNome(): void
+
+}
+
+
+class Mago {
+    -mana: number
+    +recuperarMana(): void
+}
+
+
+class Guerreiro {
+    -bonusAtaque: number
+    +getBonusAtaque(): number
+    +setBonusAtaque(): void
+    -validarBonus(): void
+}
+
+
+class Majin {
+    -chance: number
+    -duracao: number
+    -sorteio: number
+}
+
+
+class Duelista {
+    -combo: number
+    -chance: number
+    -sorteio: number
+    -chance: number
+}
+
+
+class Ladino {
+    -chance_sangramento: number
+    -duracao: number
+}
+
+
+class Efeito {
+    -nome: string
+    -duracao: number
+
+    getNome(): string
+    getDuracao(): string
+
+    modificarDano(): void
+    modificarRecuperacao(): void
+}
+
+
+class Sangramento {
+    -dano: number
+}
+
+
+class Corrupcao {
+    -fator: number
+}
+
+
+class Amendrontar {
+    -fator: number
+}
+
+
+class Jogo {
+    -jogadores: Jogador
+
+    +incluir(): boolean
+    +consultar(): Jogador
+    +excluir(): boolean
+    +reviver(): void
+    +listarJogadoresVivos(): Jogador
+    +contarJogadoresVivos(): number
+    +batalhar(): void
+    +duelar(): string
+    +duelarTurno(): string
+    +batalharAutomatico(): string
+    +torneio(): string
+    -definirVencedor(): Jogador
+    +consultarMaisForte(): Jogador
+    +obterJogador(): Jogador
+    +validarDuelo(): void
+    +conduzirDuelo(): string
+    +executarTurno(): string
+    +resumirResultado(): string
+    +consultarMaisVitorioso(): Jogador
+    
+}
+
+@enduml
