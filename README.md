@@ -121,12 +121,13 @@ Ferramenta utilizada: ChatGPT, desenvolvido pela OpenAI.
 Observação: a IA foi utilizada como ferramenta de apoio, explicação e orientação. As alterações no código, os comandos, os testes e os procedimentos no GitHub foram executados e verificados por mim no ambiente de desenvolvimento.
 
 **Responsável: Brunno Sampaio **
+
 **Ferramenta utilizada: **Claude (Anthropic).**
 
-Utilizado para a seguinte atividade: lógica de duelo
-• Prompt: perguntei como organizar a ordem de ação e o encerramento de um turno no meu
+**Utilizado para a seguinte atividade: lógica de duelo**
+- Prompt: perguntei como organizar a ordem de ação e o encerramento de um turno no meu
   sistema de duelo, buscando orientação sobre a lógica.
-• Resultado e validação: usei a explicação como referência para ajustar meu código. Compilei
+- Resultado e validação: usei a explicação como referência para ajustar meu código. Compilei
   com `npx tsc --noEmit` e testei os casos de vitória, derrota e erros para confirmar que a
   lógica estava funcionando corretamente. O código foi implementado e testado por mim.
 
