@@ -3,7 +3,27 @@
 
 ## Identificação
 
+### Nome do Jogo:
+MerelyMortals
+
+### Integrantes da equipe:
+| Github | Integrante |
+| :--- | :--- |
+| kroniosousa15-source | Luiz Gustavo | 
+| johtage | Vinícius Gabriel | 
+| Brunnobyte | Brunno | 
+| pierregomes-js | Pierre Gomes |
+
+
 ## Descrição
+
+### Jogadores
+
+### Modos de Batalha
+
+### Recursos Adicionais
+
+
 
 ## Funcionalidades
 
@@ -27,6 +47,7 @@ Durante esta etapa, foram realizadas as seguintes atividades:
 - Executei `npm run build` e verifiquei que a compilação do TypeScript ocorreu sem erros.
 
 **Resultado:** a estrutura inicial foi configurada e o ambiente ficou preparado para a continuidade do desenvolvimento pela equipe.
+
 
 **Responsável: Pierre Gomes**
 - Codificação de 4 exceções personalizadas, como `InstanciaInvalidaError` e `JogadorInexistenteError`
