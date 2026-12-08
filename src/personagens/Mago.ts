@@ -23,7 +23,7 @@ export class Mago extends Jogador{
         if(this.mana >= 10) {
             super.atacar(alvo);
             super.atacar(alvo);
-            this.reduzirMana(10);
+            this.reduzirMana(15);
         }
         else{
             super.atacar(alvo)
