@@ -188,14 +188,12 @@ export class Jogo {
 
     private resumirResultado(a: Jogador, b: Jogador): string {
         if (a.estaVivo() && !b.estaVivo()) {
-            a.registrarVitorias
-            return `${a.nome} venceu a batalha!`;
             a.registrarVitorias();
+            return `${a.nome} venceu a batalha!`;
         }
         if (b.estaVivo() && !a.estaVivo()) {
             b.registrarVitorias();
             return `${b.nome} venceu a batalha!`;
-            b.registrarVitorias();
         }
         return "A batalha terminou sem vencedor (limite de rodadas atingido).";
     }
