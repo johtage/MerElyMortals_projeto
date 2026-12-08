@@ -7,10 +7,10 @@
 MerelyMortals
 
 ### Integrantes da equipe:
-| Github | Integrante |
+| Github | Integrantes |
 | :--- | :--- |
 | kroniosousa15-source | Luiz Gustavo | 
-| johtage | Vinícius Gabriel | 
+| johtage | João Gabriel | 
 | Brunnobyte | Brunno | 
 | pierregomes-js | Pierre Gomes |
 
