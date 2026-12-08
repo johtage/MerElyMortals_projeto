@@ -46,3 +46,4 @@ export class Mago extends Jogador{
         }
         return super.agirAutomatico(alvo);
     }
+}
