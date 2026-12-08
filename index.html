@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,52 +6,181 @@
     <title>Merely Mortals</title>
     <link rel="stylesheet" href="styles/style.css">
 </head>
-
 <body>
-    <header>
-        <h1>MERELY MORTALS</h1>
-        <p>Prepare-se para o combate!</p>
-    </header>
+    <div class="ceu-atmosferico" aria-hidden="true"></div>
 
-    <main>
-        <section class="arena">
-            <h2>Escolha seus combatentes</h2>
-
-            
-<div class="personagens">
-
-    <article class="personagem" id="personagem-1">
-        <img src="imagens/ladino.png" alt="Ladino">
-        <h3>Ladino</h3>
-        <p>Pode causar sangramento no adversário.</p>
-        <div class="vida">Vida: 100</div>
-    </article>
-
-    <span class="versus">VS</span>
-
-    <article class="personagem" id="personagem-2">
-        <img src="imagens/mago.png" alt="Mago">
-        <h3>Mago</h3>
-        <p>Pode realizar ataques duplos usando mana.</p>
-        <div class="vida">Vida: 100</div>
-        <div class="mana">Mana: 50</div>
-    </article>
-
-</div>
-
-
-            <p class="status">Aguardando início da batalha...</p>
-
-            <div class="acoes">
-                <button id="btn-iniciar" disabled>Iniciar batalha</button>
-                <button id="btn-atacar" disabled>Atacar</button>
-                <button id="btn-defender" disabled>Defender</button>
+    <main class="palco">
+        <!-- TELA INICIAL (ESTILO REDD) -->
+        <section id="tela-inicio" class="tela tela-inicial ativa">
+            <div class="cabecalho-jogo">
+                <span class="subtitulo-topo">A Jornada de</span>
+                <h1 class="titulo-jogo">MERELY MORTALS</h1>
             </div>
 
-            <section class="historico">
-                <h2>Histórico da batalha</h2>
-                <p>Aguardando os primeiros movimentos...</p>
-            </section>
+            <nav class="menu-vertical" aria-label="Menu principal">
+                <button type="button" id="btn-ir-cadastro" class="btn-redd destaque">Cadastrar Jogador</button>
+                <button type="button" id="btn-ir-batalha" class="btn-redd">Iniciar Batalha</button>
+                <button type="button" id="btn-ir-listar" class="btn-redd">Listar Jogadores</button>
+                <button type="button" id="btn-ir-mais-forte" class="btn-redd">Jogador Mais Forte</button>
+                <button type="button" id="btn-ir-contar-vivos" class="btn-redd">Contar Jogadores Vivos</button>
+            </nav>
+        </section>
+
+        <!-- TELA DE CADASTRO -->
+        <section id="tela-cadastro" class="tela">
+            <div class="topo-tela">
+                <h2>Cadastrar Jogador</h2>
+                <button type="button" class="btn-voltar" data-voltar="tela-inicio">Voltar</button>
+            </div>
+
+            <div class="seletor-classe">
+                <button type="button" id="btn-seta-esq" class="btn-seta" aria-label="Classe anterior">◀</button>
+
+                <article class="ficha-classe">
+                    <img id="classe-img" src="imagens/ladino.png" alt="Classe">
+                    <h3 id="classe-nome">Ladino</h3>
+                    <div class="stats-base">
+                        <span id="classe-vida">Vida base: 100</span>
+                        <span id="classe-ataque">Ataque base: 15</span>
+                    </div>
+                    <p id="classe-descricao" class="descricao-classe"></p>
+                </article>
+
+                <button type="button" id="btn-seta-dir" class="btn-seta" aria-label="Próxima classe">▶</button>
+            </div>
+
+            <form id="form-cadastro" class="form-jogador">
+                <div class="campo">
+                    <label for="cadastro-nome">Nome do jogador</label>
+                    <input type="text" id="cadastro-nome" maxlength="24" placeholder="Ex.: Kael" required>
+                </div>
+
+                <div class="campo">
+                    <label for="cadastro-id">ID do jogador</label>
+                    <input type="number" id="cadastro-id" min="1" step="1" placeholder="Ex.: 1" required>
+                </div>
+
+                <button type="submit" class="btn-acao">Confirmar Cadastro</button>
+            </form>
+
+            <p id="msg-cadastro" class="msg-sistema"></p>
+        </section>
+
+        <!-- TELA LISTAR JOGADORES (PILHA: TOPO = MENOR ID, SEM IMAGENS) -->
+        <section id="tela-listar" class="tela">
+            <div class="topo-tela">
+                <h2>Jogadores Cadastrados</h2>
+                <button type="button" class="btn-voltar" data-voltar="tela-inicio">Voltar</button>
+            </div>
+
+            <p class="dica-pilha">Pilha de jogadores — o topo representa o menor ID.</p>
+            <div id="pilha-lista" class="pilha-lista"></div>
+        </section>
+
+        <!-- TELA MAIS FORTE -->
+        <section id="tela-mais-forte" class="tela">
+            <div class="topo-tela">
+                <h2>Jogador Mais Forte</h2>
+                <button type="button" class="btn-voltar" data-voltar="tela-inicio">Voltar</button>
+            </div>
+
+            <div id="conteudo-mais-forte" class="caixa-info"></div>
+        </section>
+
+        <!-- TELA CONTAR VIVOS -->
+        <section id="tela-contar-vivos" class="tela">
+            <div class="topo-tela">
+                <h2>Jogadores Vivos</h2>
+                <button type="button" class="btn-voltar" data-voltar="tela-inicio">Voltar</button>
+            </div>
+
+            <div id="conteudo-contar-vivos" class="caixa-info"></div>
+        </section>
+
+        <!-- TELA DE SELEÇÃO DE DUPLA E MODOS DE BATALHA -->
+        <section id="tela-preparar-batalha" class="tela">
+            <div class="topo-tela">
+                <h2>Preparar Batalha</h2>
+                <button type="button" class="btn-voltar" data-voltar="tela-inicio">Voltar</button>
+            </div>
+
+            <div class="dupla-selects">
+                <div class="campo">
+                    <label for="select-jogador-1">Combatente 1</label>
+                    <select id="select-jogador-1"></select>
+                </div>
+
+                <span class="vs-label">VS</span>
+
+                <div class="campo">
+                    <label for="select-jogador-2">Combatente 2</label>
+                    <select id="select-jogador-2"></select>
+                </div>
+            </div>
+
+            <h3 class="subtitulo-modos">Modos de Batalha</h3>
+            <div class="botoes-modos">
+                <button type="button" id="btn-modo-turno" class="btn-modo">
+                    <span>Duelo por Turnos</span>
+                    <small>Avança um turno por vez</small>
+                </button>
+
+                <button type="button" id="btn-modo-automatico" class="btn-modo">
+                    <span>Batalha Automática</span>
+                    <small>Executa o duelo completo automaticamente</small>
+                </button>
+            </div>
+
+            <p id="msg-preparar" class="msg-sistema"></p>
+        </section>
+
+        <!-- TELA DA ARENA DE BATALHA -->
+        <section id="tela-arena" class="tela">
+            <div class="topo-tela">
+                <h2 id="arena-titulo">Arena de Batalha</h2>
+                <button type="button" class="btn-voltar" data-voltar="tela-inicio">Voltar</button>
+            </div>
+
+            <div class="combatentes-arena">
+                <article id="arena-card-1" class="card-combatente">
+                    <img id="arena-img-1" src="imagens/ladino.png" alt="Combatente 1">
+                    <h3 id="arena-nome-1">Combatente 1</h3>
+                    <p id="arena-classe-1" class="classe-tag">Classe</p>
+                    <p id="arena-vida-1" class="vida-tag">Vida: 100</p>
+                    <p id="arena-extra-1" class="extra-tag"></p>
+                    <div id="arena-efeitos-1" class="efeitos-tag">Sem efeitos ativos</div>
+                </article>
+
+                <span class="vs-grande">VS</span>
+
+                <article id="arena-card-2" class="card-combatente">
+                    <img id="arena-img-2" src="imagens/mago.png" alt="Combatente 2">
+                    <h3 id="arena-nome-2">Combatente 2</h3>
+                    <p id="arena-classe-2" class="classe-tag">Classe</p>
+                    <p id="arena-vida-2" class="vida-tag">Vida: 100</p>
+                    <p id="arena-extra-2" class="extra-tag"></p>
+                    <div id="arena-efeitos-2" class="efeitos-tag">Sem efeitos ativos</div>
+                </article>
+            </div>
+
+            <p id="arena-status" class="status-turno"></p>
+            <div id="arena-vencedor" class="box-vencedor oculto"></div>
+
+            <div class="controles-turno">
+                <button type="button" id="btn-acao-turno" class="btn-acao">Executar Turno</button>
+                <button type="button" id="btn-acao-automatico" class="btn-acao">Iniciar Batalha Automática</button>
+            </div>
+
+            <div class="controles-pos-luta">
+                <button type="button" id="btn-reiniciar-luta" class="btn-secundario">Reiniciar Batalha</button>
+                <button type="button" id="btn-mudar-dupla" class="btn-secundario">Mudar a Dupla</button>
+                <button type="button" id="btn-outro-modo" class="btn-secundario">Escolher Outro Modo de Jogo</button>
+            </div>
+
+            <div class="painel-log">
+                <h3>Registro de Ações e Efeitos</h3>
+                <div id="arena-log" class="arena-log"></div>
+            </div>
         </section>
     </main>
 

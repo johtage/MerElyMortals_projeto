@@ -1,196 +1,546 @@
-
-
-/* Configurações gerais */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --ceu-topo: #262930;
+    --ceu-baixo: #cfd3d8;
+    --painel: rgba(24, 27, 34, 0.94);
+    --card: #222631;
+    --borda: #3b4254;
+    --texto: #f4f6f9;
+    --suave: #b2bac6;
+    --coral: #ff7a7a;
+    --dourado: #f6c453;
+    --verde: #4ade80;
+    --roxo: #d8b4fe;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #171717, #292929);
-    color: white;
-    text-align: center;
     min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--texto);
+    background: linear-gradient(180deg, var(--ceu-topo) 0%, #343842 72%, var(--ceu-baixo) 100%);
+    overflow-x: hidden;
+    position: relative;
 }
 
-/* Cabeçalho */
-header {
-    padding: 30px;
-    background-color: #292929;
-    border-bottom: 3px solid #e63946;
+.ceu-atmosferico {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(ellipse 220px 65px at 14% 22%, rgba(76, 82, 96, 0.45), transparent 70%),
+        radial-gradient(ellipse 260px 70px at 78% 18%, rgba(76, 82, 96, 0.4), transparent 70%),
+        radial-gradient(ellipse 240px 60px at 52% 48%, rgba(70, 76, 90, 0.35), transparent 70%),
+        radial-gradient(ellipse 280px 75px at 22% 84%, rgba(65, 70, 82, 0.38), transparent 70%),
+        radial-gradient(ellipse 250px 70px at 84% 88%, rgba(65, 70, 82, 0.35), transparent 70%);
 }
 
-header h1 {
-    color: #e63946;
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-header p {
-    color: #ccc;
-}
-
-/* Área principal */
-main {
-    padding: 40px 20px;
-}
-
-.arena {
-    max-width: 1000px;
-    margin: auto;
-}
-
-.arena > h2 {
-    font-size: 26px;
-    margin-bottom: 35px;
-    color: #f1f1f1;
-}
-
-/* Personagens */
-.personagens {
+.palco {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 40px;
-    flex-wrap: wrap;
-}
-
-.personagem {
-    background-color: #292929;
-    border: 2px solid #e63946;
-    border-radius: 15px;
-    padding: 30px;
-    width: 280px;
-    min-height: 170px;
-    box-shadow: 0 0 15px rgba(230, 57, 70, 0.2);
-}
-
-.personagem h3 {
-    color: #e63946;
-    font-size: 22px;
-    margin-bottom: 15px;
-}
-
-.personagem p {
-    color: #ccc;
-    margin-bottom: 12px;
-}
-
-.vida {
-    background-color: #171717;
-    border-radius: 8px;
-    padding: 10px;
-    margin-top: 15px;
-    color: #4ade80;
-    font-weight: bold;
-}
-
-/* VS */
-.versus {
-    font-size: 32px;
-    font-weight: bold;
-    color: #e63946;
-    text-shadow: 0 0 12px #e63946;
-}
-
-/* Status */
-.status {
-    margin: 35px 0 20px;
-    font-size: 18px;
-    color: #facc15;
-}
-
-/* Botões */
-.acoes {
-    display: flex;
     justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
+    padding: 32px 18px;
 }
 
-.acoes button {
-    padding: 13px 25px;
-    border: none;
-    border-radius: 8px;
-    background-color: #e63946;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.acoes button:hover:not(:disabled) {
-    background-color: #b91c2c;
-    transform: scale(1.05);
-}
-
-.acoes button:disabled {
-    background-color: #555;
-    color: #aaa;
-    cursor: not-allowed;
-    opacity: 0.6;
-}
-
-/* Histórico */
-.historico {
-    margin: 40px auto 0;
-    padding: 25px;
-    max-width: 650px;
-    background-color: #292929;
-    border-radius: 12px;
-    border: 1px solid #444;
-}
-
-.historico h2 {
-    color: #e63946;
-    margin-bottom: 15px;
-}
-
-.historico p {
-    color: #ccc;
-}
-
-/* Adaptação para celulares */
-@media (max-width: 600px) {
-    header h1 {
-        font-size: 25px;
-    }
-
-    main {
-        padding: 30px 15px;
-    }
-
-    .personagens {
-        gap: 20px;
-    }
-
-    .personagem {
-        width: 100%;
-        max-width: 300px;
-    }
-
-    .versus {
-        font-size: 26px;
-    }
-}
-
-.personagem img {
+.tela {
+    display: none;
     width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 15px;
+    max-width: 920px;
+    background: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+.tela.ativa {
     display: block;
 }
 
-.mana {
-    background-color: #171717;
+/* Tela Inicial estilo REDD */
+.tela.tela-inicial.ativa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 76vh;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    text-align: center;
+}
+
+.cabecalho-jogo {
+    margin-bottom: 28px;
+}
+
+.subtitulo-topo {
+    display: block;
+    font-size: 1.05rem;
+    color: var(--coral);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.titulo-jogo {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    color: var(--coral);
+    letter-spacing: 3px;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+}
+
+.menu-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 340px;
+}
+
+.btn-redd {
+    width: 100%;
+    padding: 13px 22px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(30, 34, 43, 0.88);
+    color: var(--dourado);
+    font-size: 1.08rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-redd.destaque {
+    background: var(--coral);
+    color: #fff6cf;
+    border-color: transparent;
+}
+
+.btn-redd:hover {
+    transform: translateY(-2px);
+    background: #2c3240;
+    border-color: var(--dourado);
+}
+
+.btn-redd.destaque:hover {
+    background: #f06565;
+}
+
+/* Barra superior das telas internas */
+.topo-tela {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.topo-tela h2 {
+    font-size: 1.45rem;
+    color: var(--dourado);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-voltar {
+    padding: 9px 16px;
+    background: #313848;
+    color: var(--texto);
+    font-weight: 700;
+    border: 1px solid var(--borda);
+}
+
+.btn-acao {
+    padding: 12px 20px;
+    background: var(--coral);
+    color: #181a20;
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.btn-secundario {
+    padding: 10px 16px;
+    background: #2e3546;
+    color: var(--texto);
+    font-weight: 700;
+    border: 1px solid var(--borda);
+}
+
+/* Cadastro e carrossel de classes */
+.seletor-classe {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.btn-seta {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #2d3444;
+    color: var(--dourado);
+    font-size: 1.2rem;
+    font-weight: 800;
+    border: 1px solid var(--borda);
+    flex-shrink: 0;
+}
+
+.ficha-classe {
+    max-width: 420px;
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+}
+
+.ficha-classe img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin: 0 auto 10px;
+    display: block;
+}
+
+.ficha-classe h3 {
+    font-size: 1.35rem;
+    color: var(--dourado);
+    margin-bottom: 10px;
+}
+
+.stats-base {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.stats-base span {
+    background: #171a22;
+    padding: 6px 12px;
     border-radius: 8px;
-    padding: 10px;
-    margin-top: 10px;
-    color: #60a5fa;
-    font-weight: bold;
+    border: 1px solid var(--borda);
+}
+
+.descricao-classe {
+    color: var(--suave);
+    font-size: 0.94rem;
+    line-height: 1.45;
+}
+
+.form-jogador,
+.dupla-selects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+    justify-content: center;
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 190px;
+}
+
+.campo label {
+    font-size: 0.9rem;
+    color: var(--suave);
+}
+
+.campo input,
+.campo select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--borda);
+    background: #14171f;
+    color: var(--texto);
+    font-size: 0.96rem;
+}
+
+.msg-sistema {
+    min-height: 24px;
+    margin-top: 14px;
+    text-align: center;
+    color: var(--dourado);
+    font-weight: 700;
+}
+
+/* Pilha de jogadores (topo = menor ID) */
+.dica-pilha {
+    color: var(--suave);
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.pilha-lista {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.item-pilha {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--dourado);
+    border-radius: 10px;
+    padding: 13px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-pilha.topo-pilha {
+    border-left-color: var(--coral);
+    background: #2b2532;
+}
+
+.selo-topo {
+    background: var(--coral);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.caixa-info {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    font-size: 1.08rem;
+    line-height: 1.6;
+}
+
+/* Modos de batalha */
+.vs-label {
+    font-weight: 900;
+    color: var(--coral);
+    padding-bottom: 10px;
+}
+
+.subtitulo-modos {
+    margin: 18px 0 12px;
+    color: var(--dourado);
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.botoes-modos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.btn-modo {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    color: var(--texto);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+}
+
+.btn-modo span {
+    color: var(--dourado);
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+.btn-modo small {
+    color: var(--suave);
+    font-size: 0.88rem;
+}
+
+.btn-modo:hover {
+    border-color: var(--coral);
+}
+
+/* Arena */
+.combatentes-arena {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.card-combatente {
+    width: 265px;
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.card-combatente.vez-ativa {
+    border-color: var(--dourado);
+    box-shadow: 0 0 16px rgba(246, 196, 83, 0.25);
+}
+
+.card-combatente img {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    margin: 0 auto 6px;
+    display: block;
+}
+
+.classe-tag {
+    color: var(--suave);
+    font-weight: 600;
+}
+
+.vida-tag {
+    color: var(--verde);
+    font-weight: 800;
+}
+
+.extra-tag {
+    color: var(--dourado);
+    font-size: 0.92rem;
+    min-height: 20px;
+}
+
+.efeitos-tag {
+    margin-top: auto;
+    background: #151922;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 9px;
+    font-size: 0.86rem;
+    color: var(--roxo);
+}
+
+.vs-grande {
+    align-self: center;
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: var(--coral);
+}
+
+.status-turno {
+    text-align: center;
+    color: var(--dourado);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.box-vencedor {
+    background: rgba(74, 222, 128, 0.14);
+    border: 1px solid var(--verde);
+    color: #bbf7d0;
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.12rem;
+    margin-bottom: 14px;
+}
+
+.oculto {
+    display: none;
+}
+
+.controles-turno,
+.controles-pos-luta {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.painel-log {
+    background: #141821;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.painel-log h3 {
+    color: var(--dourado);
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.arena-log {
+    max-height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.92rem;
+}
+
+.log-item {
+    background: #1d222e;
+    padding: 7px 10px;
+    border-radius: 6px;
+}
+
+.log-item.efeito {
+    color: var(--roxo);
+    border-left: 3px solid var(--roxo);
+}
+
+.log-item.expiracao {
+    color: #fca5a5;
+    border-left: 3px solid var(--coral);
+}
+
+.log-item.vitoria {
+    color: #86efac;
+    border-left: 3px solid var(--verde);
+    font-weight: 700;
 }

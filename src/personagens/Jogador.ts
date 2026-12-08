@@ -92,6 +92,12 @@ export class Jogador{
         this._efeitos.push(efeito);
     }
 
+    public obterEfeitosAtivos(): Array<{ nome: string; duracao: number }> {
+        return this._efeitos
+            .filter((e) => !e.expirou())
+            .map((e) => ({ nome: e.nome, duracao: e.duracao }));
+    }
+
 
     protected causarDano(alvo: Jogador, dano: number): void{
         let danoFinal = dano;
