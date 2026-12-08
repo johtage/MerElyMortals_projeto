@@ -123,4 +123,12 @@ export class Jogador{
 
     esquivar(): boolean{ return false; }
     aoErrar(): void { return; }
+
+     // modo automático: o jogador escolhe a ação sozinho (por padrão, ataca)
+    agirAutomatico(alvo: Jogador): string{
+        const vidaAntes = alvo.vida;
+        this.atacar(alvo);
+        return `${this.nome} atacou ${alvo.nome} e causou ${vidaAntes - alvo.vida} de dano.`;
+    }
 }
+
