@@ -92,7 +92,7 @@ Durante esta etapa, foram realizadas as seguintes atividades:
 - Verifiquei os caminhos das imagens e corrigi os problemas encontrados.
 - Executei o projeto localmente utilizando o servidor HTTP para testar o funcionamento.
 - Testei a exibição das imagens na tela de cadastro dos personagens.
-- Criei a branch `feat/imagens-personagens` para organizar as alterações.
+- Criei a branch `feat/imagens-personagens` para organizar as alterações. d
 - Realizei o commit `Adiciona imagens dos personagens`.
 - Enviei as alterações ao GitHub utilizando `git push`.
 - Criei o Pull Request #19 e realizei sua integração à branch principal (`main`).
@@ -104,6 +104,7 @@ Durante esta etapa, foram realizadas as seguintes atividades:
 - Criação de uma base para Boss e suas alocações
 - Contribuição na documentação do `README`
 - Planejamento e fornecimento de ideias, como em sugerir funcionalidades, modos de batalha e jogadores novos.
+- Criação dos diagrama de classe do arquivo `diagrama.plantuml`
 
 **Modos de batalha: duelo e automático**
 
