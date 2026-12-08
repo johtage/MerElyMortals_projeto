@@ -10,9 +10,43 @@
 ## Diferenciais criativos
 
 ## Contribuições
+### Configuração inicial do projeto
+
+**Responsável: Luiz Gustavo de Sousa**
+
+Durante esta etapa, foram realizadas as seguintes atividades:
+
+- Clonei o repositório do GitHub para o ambiente local.
+- Configurei o Git no computador.
+- Instalei as dependências do projeto utilizando `npm install`.
+- Organizei os arquivos iniciais do projeto.
+- Criei o arquivo `.gitignore`, configurado para ignorar as pastas `node_modules/` e `dist/`.
+- Adicionei o arquivo `package-lock.json` ao repositório.
+- Realizei commits e enviei as alterações ao GitHub utilizando `git push`.
+- Atualizei a Issue correspondente, registrando as atividades realizadas.
+- Executei `npm run build` e verifiquei que a compilação do TypeScript ocorreu sem erros.
+
+**Resultado:** a estrutura inicial foi configurada e o ambiente ficou preparado para a continuidade do desenvolvimento pela equipe.
 
 ## Utilização de IA
 
+**Responsável: Luiz Gustavo de Sousa**
+
+Durante a configuração inicial do projeto Arena de Batalha 2.0, utilizei o **ChatGPT (OpenAI)** como ferramenta de apoio.
+
+A inteligência artificial auxiliou nas seguintes atividades:
+
+- Orientações sobre a utilização do Git e GitHub.
+- Explicações sobre comandos do terminal.
+- Auxílio na configuração do ambiente com Node.js, npm e TypeScript.
+- Orientações para criação e organização dos arquivos.
+- Explicações sobre commits, push e atualização de Issues.
+- Esclarecimento de dúvidas técnicas durante a configuração do projeto.
+- Orientações sobre a preparação das próximas etapas de testes.
+
+**Ferramenta utilizada:** ChatGPT, desenvolvido pela OpenAI.
+
+**Observação:** a IA foi utilizada como ferramenta de apoio e orientação. Os comandos e procedimentos foram executados e verificados por mim no ambiente de desenvolvimento.
 ## Execução
 
 ## Publicação
