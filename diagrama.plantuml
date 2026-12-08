@@ -5,7 +5,7 @@ class Jogador {
     -nome: string
     -vida: number
     -forcaAtaque: number
-    -efeitos: Efeito
+    -efeitos: List<Efeito>
     -vitorias: number
     -derrotas: number
 
@@ -52,7 +52,6 @@ class Duelista {
     -combo: number
     -chance: number
     -sorteio: number
-    -chance: number
 }
 
 
@@ -60,20 +59,23 @@ class Ladino {
     -chance_sangramento: number
     -duracao: number
 }
+ 
+Mago --|> Jogador
+Guerreiro --|> Jogador
+Majin --|> Jogador
+Duelista --|> Jogador
+Ladino --|> Jogador
 
 
 class Efeito {
     -nome: string
     -duracao: number
+    +getNome(): string
+    +getDuracao(): number
+    +modificarDano(): void
+    +modificarRecuperacao(): void
 
-    getNome(): string
-    getDuracao(): string
-
-    modificarDano(): void
-    modificarRecuperacao(): void
 }
-
-
 class Sangramento {
     -dano: number
 }
@@ -88,9 +90,12 @@ class Amendrontar {
     -fator: number
 }
 
+Sangramento --|> Efeito
+Corrupcao --|> Efeito
+Amendrontar --|> Efeito
 
 class Jogo {
-    -jogadores: Jogador
+    -jogadores: List<Jogador>
 
     +incluir(): boolean
     +consultar(): Jogador
@@ -113,5 +118,8 @@ class Jogo {
     +consultarMaisVitorioso(): Jogador
     
 }
+' --- RELAÇÔES DE AGREGAÇÂO ---'
+Jogo "1" o-- "0..*" Jogador
+Jogador "1" o-- "0..*" Efeito
 
 @enduml
