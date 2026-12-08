@@ -28,6 +28,12 @@ Durante esta etapa, foram realizadas as seguintes atividades:
 
 **Resultado:** a estrutura inicial foi configurada e o ambiente ficou preparado para a continuidade do desenvolvimento pela equipe.
 
+**Responsável: Pierre Gomes**
+- Codificação de 4 exceções personalizadas, como `InstanciaInvalidaError` e `JogadorInexistenteError`
+- Criação de uma base para Boss e suas alocações
+- Contribuição na documentação do `README`
+- Planejamento e fornecimento de ideias, como em sugerir funcionalidades, modos de batalha e jogadores novos.
+
 ## Utilização de IA
 
 **Responsável: Luiz Gustavo de Sousa**
