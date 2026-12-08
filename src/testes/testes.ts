@@ -92,7 +92,7 @@ teste("5. Duelista perde o combo ao receber dano", () => {
     esperarIgual(duelista.combo, 0, "combo depois");
 });
 
-teste("6. Duelista esquiva quando o sorteio é menor que 12%", () => {
+teste("6. Duelista esquiva quando o sorteio é menor que 25%", () => {
     esperarIgual(new Duelista(1, "Kai", 100, 15, sequencia(0.05)).esquivar(), true, "sorteio 0.05");
     esperarIgual(new Duelista(1, "Kai", 100, 15, sequencia(0.5)).esquivar(), false, "sorteio 0.5");
 });

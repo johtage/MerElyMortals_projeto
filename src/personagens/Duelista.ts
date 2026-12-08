@@ -1,7 +1,7 @@
 import { Jogador } from "./Jogador.js";
 
 export class Duelista extends Jogador{
-    private static readonly CHANCE: number = 0.12;
+    private static readonly CHANCE: number = 0.25;
     private static readonly COMBO: number = 10;
     private _combo: number;
     private _sorteio: () => number;

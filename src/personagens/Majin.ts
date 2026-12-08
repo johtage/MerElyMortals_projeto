@@ -3,7 +3,7 @@ import { Amedrontar } from "../efeitos/Amedrontar.js";
 import { Corrupcao } from "../efeitos/Corrupcao.js";
 
 export class Majin extends Jogador{
-    private static readonly CHANCE: number = 0.3; 
+    private static readonly CHANCE: number = 0.4; 
     private static readonly DURACAO: number = 3;
     private _sorteio: () => number;
 
