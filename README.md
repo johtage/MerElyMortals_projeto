@@ -75,6 +75,17 @@ Durante esta etapa, foram realizadas as seguintes atividades:
 - Contribuição na documentação do `README`
 - Planejamento e fornecimento de ideias, como em sugerir funcionalidades, modos de batalha e jogadores novos.
 
+**Modos de batalha: duelo e automático**
+
+**Responsável: Brunno Sampaio de Araujo Soares**
+
+- Criei o modo Duelo, executável inteiro (duelar) ou turno a turno (duelarTurno).
+- Criei o modo Batalha automática (batalharAutomatico), que reaproveita o duelo com cada personagem escolhendo a ação sozinho.
+- Adicionei agirAutomatico em Jogador e a sobrescrita no Mago, que recupera mana quando está sem.
+- Unifiquei o turno dos modos em um único método (executarTurno), evitando código duplicado, e fiz o batalhar original usá-lo.
+- Passei a usar JogadorInexistenteError e BatalhaInvalidaError nos modos, com mensagens para a interface.
+- Corrigi um erro de compilação no Mago.ts (chave de fechamento faltando) encontrado com npx tsc --noEmit.
+
 ## Utilização de IA
 
 Utilização de Inteligência Artificial como ferramenta de apoio
@@ -108,6 +119,18 @@ Explicações sobre trechos de código e funcionalidades do sistema.
 Ferramenta utilizada: ChatGPT, desenvolvido pela OpenAI.
 
 Observação: a IA foi utilizada como ferramenta de apoio, explicação e orientação. As alterações no código, os comandos, os testes e os procedimentos no GitHub foram executados e verificados por mim no ambiente de desenvolvimento.
+
+** Responsável: Brunno Sampaio **
+
+** Ferramenta utilizada: Claude (Anthropic).**
+
+**Utilizado para a seguinte atividade: lógica de duelo**
+- Prompt: perguntei como organizar a ordem de ação e o encerramento de um turno no meu
+  sistema de duelo, buscando orientação sobre a lógica.
+- Resultado e validação: usei a explicação como referência para ajustar meu código. Compilei
+  com `npx tsc --noEmit` e testei os casos de vitória, derrota e erros para confirmar que a
+  lógica estava funcionando corretamente. O código foi implementado e testado por mim.
+
 ## Execução
 
 ## Publicação
