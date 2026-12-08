@@ -53,6 +53,21 @@ Durante esta etapa, foram realizadas as seguintes atividades:
 
 **Resultado:** a estrutura inicial foi configurada e o ambiente ficou preparado para a continuidade do desenvolvimento pela equipe.
 
+Desenvolvimento e inclusão das imagens dos personagens
+
+Durante esta etapa, foram realizadas as seguintes atividades:
+
+- Adicionei as imagens dos personagens Guerreiro, Duelista e Majin à pasta `imagens/` do projeto.
+- Atualizei o arquivo `src/main.ts` para configurar e utilizar as imagens dos novos personagens.
+- Verifiquei os caminhos das imagens e corrigi os problemas encontrados.
+- Executei o projeto localmente utilizando o servidor HTTP para testar o funcionamento.
+- Testei a exibição das imagens na tela de cadastro dos personagens.
+- Criei a branch `feat/imagens-personagens` para organizar as alterações.
+- Realizei o commit `Adiciona imagens dos personagens`.
+- Enviei as alterações ao GitHub utilizando `git push`.
+- Criei o Pull Request #19 e realizei sua integração à branch principal (`main`).
+
+**Resultado:** as imagens das classes Guerreiro, Duelista e Majin foram adicionadas ao projeto e integradas ao repositório principal, permitindo sua utilização na interface do sistema.
 
 **Responsável: Pierre Gomes**
 - Codificação de 4 exceções personalizadas, como `InstanciaInvalidaError` e `JogadorInexistenteError`
