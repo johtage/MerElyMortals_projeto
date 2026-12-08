@@ -77,23 +77,37 @@ Durante esta etapa, foram realizadas as seguintes atividades:
 
 ## Utilização de IA
 
-**Responsável: Luiz Gustavo de Sousa**
+Utilização de Inteligência Artificial como ferramenta de apoio
 
-Durante a configuração inicial do projeto Arena de Batalha 2.0, utilizei o **ChatGPT (OpenAI)** como ferramenta de apoio.
+Responsável: Luiz Gustavo de Sousa
+
+Durante o desenvolvimento do projeto Arena de Batalha 2.0, utilizei o ChatGPT (OpenAI) como ferramenta de apoio e orientação.
 
 A inteligência artificial auxiliou nas seguintes atividades:
 
-- Orientações sobre a utilização do Git e GitHub.
-- Explicações sobre comandos do terminal.
-- Auxílio na configuração do ambiente com Node.js, npm e TypeScript.
-- Orientações para criação e organização dos arquivos.
-- Explicações sobre commits, push e atualização de Issues.
-- Esclarecimento de dúvidas técnicas durante a configuração do projeto.
-- Orientações sobre a preparação das próximas etapas de testes.
+Orientações sobre a utilização do Git e GitHub.
 
-**Ferramenta utilizada:** ChatGPT, desenvolvido pela OpenAI.
+Explicações sobre comandos do terminal e procedimentos de versionamento.
 
-**Observação:** a IA foi utilizada como ferramenta de apoio e orientação. Os comandos e procedimentos foram executados e verificados por mim no ambiente de desenvolvimento.
+Auxílio na configuração do ambiente com Node.js, npm e TypeScript.
+
+Orientações para criação e organização dos arquivos do projeto.
+
+Explicações sobre commits, push, branches, Pull Requests e atualização de Issues.
+
+Auxílio na configuração dos caminhos das imagens dos personagens no arquivo src/main.ts.
+
+Orientações para organizar e adicionar as imagens das classes Guerreiro, Duelista e Majin.
+
+Apoio na identificação e correção de problemas relacionados ao carregamento das imagens.
+
+Orientações para executar o projeto localmente e testar seu funcionamento no navegador.
+
+Explicações sobre trechos de código e funcionalidades do sistema.
+
+Ferramenta utilizada: ChatGPT, desenvolvido pela OpenAI.
+
+Observação: a IA foi utilizada como ferramenta de apoio, explicação e orientação. As alterações no código, os comandos, os testes e os procedimentos no GitHub foram executados e verificados por mim no ambiente de desenvolvimento.
 ## Execução
 
 ## Publicação
