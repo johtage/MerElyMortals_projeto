@@ -1,6 +1,6 @@
-import {Jogador} from "../personagens/Jogador"
-import {Guerreiro} from "../personagens/Guerreiro"
-import {Mago} from "../personagens/Mago"
+import {Jogador} from "../personagens/Jogador.js"
+import {Guerreiro} from "../personagens/Guerreiro.js"
+import {Mago} from "../personagens/Mago.js"
 
 
 export class Jogo{

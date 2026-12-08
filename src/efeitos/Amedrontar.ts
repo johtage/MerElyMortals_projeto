@@ -1,4 +1,4 @@
-import { Efeito } from "./Efeito";
+import { Efeito } from "./Efeito.js";
 
 export class Amedrontar extends Efeito{
     private static readonly FATOR: number = 0.8;

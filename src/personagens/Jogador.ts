@@ -1,4 +1,4 @@
-import { Efeito } from "../efeitos/Efeito";
+import { Efeito } from "../efeitos/Efeito.js";
 export class Jogador{
     private _id: number;
     private _nome: string;

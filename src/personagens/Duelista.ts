@@ -1,4 +1,4 @@
-import { Jogador } from "./Jogador";
+import { Jogador } from "./Jogador.js";
 
 export class Duelista extends Jogador{
     private static readonly CHANCE: number = 0.12;
