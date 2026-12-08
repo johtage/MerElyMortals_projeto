@@ -536,7 +536,7 @@ button:disabled {
 
 .log-item.expiracao {
     color: #fca5a5;
-    border-left: 3px solid var(--coral);
+    border-left: 3px solid v  ar(--coral);
 }
 
 .log-item.vitoria {

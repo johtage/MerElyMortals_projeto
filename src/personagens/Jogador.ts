@@ -92,10 +92,14 @@ export class Jogador{
         this._efeitos.push(efeito);
     }
 
-    public obterEfeitosAtivos(): Array<{ nome: string; duracao: number }> {
+    obterEfeitosAtivos(): Array<{ nome: string; duracao: number }> {
         return this._efeitos
             .filter((e) => !e.expirou())
             .map((e) => ({ nome: e.nome, duracao: e.duracao }));
+    }
+
+    limparEfeitos(): void{
+        this._efeitos  = [];
     }
 
 

@@ -190,7 +190,6 @@ function renderizarPilha(): void {
     const jogadores = idsSalvos
         .map((id) => jogo.consultar(id))
         .filter((j): j is Jogador => j !== null)
-        // Maior ID primeiro no array + column-reverse no CSS => menor ID no topo visual da pilha
         .sort((a, b) => b.id - a.id);
 
     if (jogadores.length === 0) {
@@ -256,7 +255,9 @@ const arenaStatusEl = document.querySelector<HTMLParagraphElement>("#arena-statu
 const arenaVencedorEl = document.querySelector<HTMLDivElement>("#arena-vencedor")!;
 const arenaLogEl = document.querySelector<HTMLDivElement>("#arena-log")!;
 
-const btnAcaoTurno = document.querySelector<HTMLButtonElement>("#btn-acao-turno")!;
+const btnAcaoAtacar = document.querySelector<HTMLButtonElement>("#btn-acao-atacar")!;
+const btnAcaoRecuperar = document.querySelector<HTMLButtonElement>("#btn-acao-recuperar")!;
+const btnAcaoMana = document.querySelector<HTMLButtonElement>("#btn-acao-mana")!;
 const btnAcaoAutomatico = document.querySelector<HTMLButtonElement>("#btn-acao-automatico")!;
 const btnReiniciarLuta = document.querySelector<HTMLButtonElement>("#btn-reiniciar-luta")!;
 const btnMudarDupla = document.querySelector<HTMLButtonElement>("#btn-mudar-dupla")!;
@@ -347,6 +348,22 @@ function atualizarCartao(slot: 1 | 2, jogador: Jogador, eDaVez: boolean): void {
     cardEl.classList.toggle("vez-ativa", eDaVez && !encerrada);
 }
 
+function atualizarBotoesTurnoAtual(): void {
+    const porTurno = modoSelecionado === "turno" && !encerrada;
+    btnAcaoAtacar.classList.toggle("oculto", !porTurno);
+    btnAcaoRecuperar.classList.toggle("oculto", !porTurno);
+    btnAcaoAutomatico.classList.toggle("oculto", modoSelecionado !== "automatico");
+
+    if (!porTurno || idVez === null) {
+        btnAcaoMana.classList.add("oculto");
+        return;
+    }
+
+    const jogadorDaVez = jogo.consultar(idVez);
+    const ehMago = jogadorDaVez instanceof Mago;
+    btnAcaoMana.classList.toggle("oculto", !ehMago);
+}
+
 function atualizarArena(): void {
     if (idComb1 === null || idComb2 === null) return;
     const j1 = jogo.consultar(idComb1);
@@ -355,6 +372,7 @@ function atualizarArena(): void {
 
     atualizarCartao(1, j1, idVez === j1.id);
     atualizarCartao(2, j2, idVez === j2.id);
+    atualizarBotoesTurnoAtual();
 }
 
 function registrarMudancasEfeitos(
@@ -408,24 +426,34 @@ function checarVencedor(): boolean {
     if (!j1.estaVivo() || !j2.estaVivo()) {
         encerrada = true;
         const vencedor = j1.estaVivo() ? j1 : j2;
-        const msg = `Vencedor: ${vencedor.nome} (ID #${vencedor.id})!`;
+        const msg = `Fim de batalha! Vencedor: ${vencedor.nome} (ID #${vencedor.id})!`;
 
-        arenaVencedorEl.textContent = msg;
+        arenaVencedorEl.textContent = `${msg} Ambos os jogadores foram restaurados automaticamente.`;
         arenaVencedorEl.classList.remove("oculto");
-        arenaStatusEl.textContent = "Batalha encerrada.";
-        btnAcaoTurno.disabled = true;
+        arenaStatusEl.textContent = "Batalha encerrada — jogadores restaurados.";
+        btnAcaoAtacar.disabled = true;
+        btnAcaoRecuperar.disabled = true;
+        btnAcaoMana.disabled = true;
         btnAcaoAutomatico.disabled = true;
 
         logar(msg, "vitoria");
+
+        jogo.reviver(j1);
+        jogo.reviver(j2);
+        logar(
+            `Restauração automática: ${j1.nome} (#${j1.id}) e ${j2.nome} (#${j2.id}) voltaram com vida cheia e sem efeitos ativos.`,
+            "efeito"
+        );
+
         atualizarArena();
         return true;
     }
     return false;
 }
 
-function configurarBotoesModo(): void {
-    btnAcaoTurno.classList.toggle("oculto", modoSelecionado !== "turno");
-    btnAcaoAutomatico.classList.toggle("oculto", modoSelecionado !== "automatico");
+function textoVezAtual(jogador: Jogador): string {
+    const extraOpcao = jogador instanceof Mago ? ", Recuperar Vida ou Recuperar Mana" : " ou Recuperar Vida";
+    return `Vez de ${jogador.nome} (#${jogador.id}) — escolha Atacar${extraOpcao}.`;
 }
 
 function entrarNaArena(modo: ModoJogo): void {
@@ -446,8 +474,8 @@ function entrarNaArena(modo: ModoJogo): void {
     }
 
     if (!j1.estaVivo() || !j2.estaVivo()) {
-        msgPrepararEl.textContent = new BatalhaInvalidaError("Ambos os jogadores precisam estar vivos.").message;
-        return;
+        jogo.reviver(j1);
+        jogo.reviver(j2);
     }
 
     idComb1 = j1.id;
@@ -462,13 +490,14 @@ function entrarNaArena(modo: ModoJogo): void {
     arenaVencedorEl.textContent = "";
 
     arenaTituloEl.textContent = modo === "turno" ? "Arena — Duelo por Turnos" : "Arena — Batalha Automática";
-    configurarBotoesModo();
-    btnAcaoTurno.disabled = false;
+    btnAcaoAtacar.disabled = false;
+    btnAcaoRecuperar.disabled = false;
+    btnAcaoMana.disabled = false;
     btnAcaoAutomatico.disabled = false;
 
     logar(`Início: ${j1.nome} (#${j1.id}) VS ${j2.nome} (#${j2.id}).`);
     arenaStatusEl.textContent = modo === "turno"
-        ? `Vez de ${j1.nome} (#${j1.id}).`
+        ? textoVezAtual(j1)
         : "Clique em Iniciar Batalha Automática para rodar o duelo.";
 
     atualizarArena();
@@ -478,16 +507,13 @@ function entrarNaArena(modo: ModoJogo): void {
 document.querySelector("#btn-modo-turno")!.addEventListener("click", () => entrarNaArena("turno"));
 document.querySelector("#btn-modo-automatico")!.addEventListener("click", () => entrarNaArena("automatico"));
 
-btnAcaoTurno.addEventListener("click", () => {
-    if (encerrada || idVez === null || idAlvo === null) return;
-    const vez = jogo.consultar(idVez);
-    const alvo = jogo.consultar(idAlvo);
-    if (!vez || !alvo) return;
-
-    const efeitosVezAntes = lerEfeitos(vez);
-    const efeitosAlvoAntes = lerEfeitos(alvo);
-
-    const relato = jogo.duelarTurno(vez.id, alvo.id);
+function concluirTurno(
+    relato: string,
+    vez: Jogador,
+    alvo: Jogador,
+    efeitosVezAntes: EfeitoInfo[],
+    efeitosAlvoAntes: EfeitoInfo[]
+): void {
     logar(relato);
 
     const efeitosVezDepois = lerEfeitos(vez);
@@ -501,9 +527,68 @@ btnAcaoTurno.addEventListener("click", () => {
     if (!checarVencedor()) {
         idVez = alvo.id;
         idAlvo = vez.id;
-        arenaStatusEl.textContent = `Vez de ${alvo.nome} (#${alvo.id}).`;
+        arenaStatusEl.textContent = textoVezAtual(alvo);
         atualizarArena();
     }
+}
+
+btnAcaoAtacar.addEventListener("click", () => {
+    if (encerrada || idVez === null || idAlvo === null) return;
+    const vez = jogo.consultar(idVez);
+    const alvo = jogo.consultar(idAlvo);
+    if (!vez || !alvo) return;
+
+    const efeitosVezAntes = lerEfeitos(vez);
+    const efeitosAlvoAntes = lerEfeitos(alvo);
+
+    const relato = jogo.duelarTurno(vez.id, alvo.id);
+    concluirTurno(relato, vez, alvo, efeitosVezAntes, efeitosAlvoAntes);
+});
+
+btnAcaoRecuperar.addEventListener("click", () => {
+    if (encerrada || idVez === null || idAlvo === null) return;
+    const vez = jogo.consultar(idVez);
+    const alvo = jogo.consultar(idAlvo);
+    if (!vez || !alvo) return;
+
+    const efeitosVezAntes = lerEfeitos(vez);
+    const efeitosAlvoAntes = lerEfeitos(alvo);
+
+    const vidaAntes = vez.vida;
+    vez.recuperarVida(20);
+    const curado = vez.vida - vidaAntes;
+    vez.finalizarAcao();
+
+    concluirTurno(
+        `${vez.nome} (#${vez.id}) recuperou ${curado} de vida (Vida atual: ${vez.vida}).`,
+        vez,
+        alvo,
+        efeitosVezAntes,
+        efeitosAlvoAntes
+    );
+});
+
+btnAcaoMana.addEventListener("click", () => {
+    if (encerrada || idVez === null || idAlvo === null) return;
+    const vez = jogo.consultar(idVez);
+    const alvo = jogo.consultar(idAlvo);
+    if (!vez || !alvo || !(vez instanceof Mago)) return;
+
+    const efeitosVezAntes = lerEfeitos(vez);
+    const efeitosAlvoAntes = lerEfeitos(alvo);
+
+    const manaAntes = vez.mana;
+    jogo.recuperarMana(vez.id, 20);
+    const recuperada = vez.mana - manaAntes;
+    vez.finalizarAcao();
+
+    concluirTurno(
+        `${vez.nome} (#${vez.id}) recuperou ${recuperada} de mana (Mana atual: ${vez.mana}).`,
+        vez,
+        alvo,
+        efeitosVezAntes,
+        efeitosAlvoAntes
+    );
 });
 
 btnAcaoAutomatico.addEventListener("click", () => {
@@ -539,10 +624,8 @@ btnReiniciarLuta.addEventListener("click", () => {
     const j2 = jogo.consultar(idComb2);
     if (!j1 || !j2) return;
 
-    if (!j1.estaVivo() || !j2.estaVivo()) {
-        logar("Um dos combatentes já está sem vida. Use 'Mudar a Dupla' para escolher combatentes vivos.");
-        return;
-    }
+    jogo.reviver(j1);
+    jogo.reviver(j2);
 
     encerrada = false;
     idVez = j1.id;
@@ -550,4 +633,22 @@ btnReiniciarLuta.addEventListener("click", () => {
     arenaVencedorEl.classList.add("oculto");
     arenaVencedorEl.textContent = "";
     arenaLogEl.innerHTML = "";
-})
+    btnAcaoAtacar.disabled = false;
+    btnAcaoRecuperar.disabled = false;
+    btnAcaoMana.disabled = false;
+    btnAcaoAutomatico.disabled = false;
+
+    logar(`Batalha reiniciada com ambos restaurados: ${j1.nome} (#${j1.id}) VS ${j2.nome} (#${j2.id}).`);
+    arenaStatusEl.textContent = modoSelecionado === "turno"
+        ? textoVezAtual(j1)
+        : "Clique em Iniciar Batalha Automática para rodar o duelo.";
+    atualizarArena();
+});
+
+btnMudarDupla.addEventListener("click", () => {
+    mostrarTela("tela-preparar-batalha");
+});
+
+btnOutroModo.addEventListener("click", () => {
+    mostrarTela("tela-preparar-batalha");
+});
