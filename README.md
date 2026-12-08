@@ -120,9 +120,9 @@ Ferramenta utilizada: ChatGPT, desenvolvido pela OpenAI.
 
 Observação: a IA foi utilizada como ferramenta de apoio, explicação e orientação. As alterações no código, os comandos, os testes e os procedimentos no GitHub foram executados e verificados por mim no ambiente de desenvolvimento.
 
-**Responsável: Brunno Sampaio **
+** Responsável: Brunno Sampaio **
 
-**Ferramenta utilizada: **Claude (Anthropic).**
+** Ferramenta utilizada: Claude (Anthropic).**
 
 **Utilizado para a seguinte atividade: lógica de duelo**
 - Prompt: perguntei como organizar a ordem de ação e o encerramento de um turno no meu
