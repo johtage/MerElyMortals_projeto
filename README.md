@@ -29,6 +29,11 @@ MerelyMortals
 
 ## Diferenciais criativos
 
+- **Sistema de efeitos extensível**: novos efeitos são subclasses de Efeito que sobrescrevem só o que mudam. O dano causado e a vida recuperada passam pela cadeia de efeitos ativos, então efeitos como Amedrontar e Corrupção alteram qualquer personagem sem mudar o código dele.
+- **Personagens com mecânicas próprias**: o Mago administra mana, o Duelista constrói combo e esquiva, o Ladino aplica sangramento e o Majin lança maldições (Amedrontar ou Corrupção), ambos por sorteio.
+- **Modo automático por polimorfismo**: cada classe decide a própria ação (agirAutomatico), sem condicionais por tipo espalhadas pelo Jogo.
+Regras separadas da interface: os modos retornam o relato em texto, o que facilita exibi-lo na tela e testá-lo sem navegador.
+
 ## Contribuições
 ### Configuração inicial do projeto
 
