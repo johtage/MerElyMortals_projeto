@@ -96,6 +96,56 @@ export class Jogo {
         return this.conduzirDuelo(idA, idB, true, limiteRodadas);
     }
 
+    /* ---------- Modo TORNEIO ---------- 
+    Os jogadores batalham em pares, o vencedor avança de fase.
+    A vida não é recuperada, mas os efeitos aplicados são limpos.
+    O número de fases é baseado no número de Jogadores Cadastrados.*/
+    torneio(limiteRodadas: number = 100): string[] {
+    let participantes = this.listarJogadoresVivos();
+    if (participantes.length < 2) {
+        throw new BatalhaInvalidaError("O torneio precisa de pelo menos 2 jogadores vivos.");
+    }
+
+    const log: string[] = [];
+    let fase = 1;
+
+    while (participantes.length > 1) {
+        log.push(`--- Fase ${fase} (${participantes.length} jogadores) ---`);
+        const vencedores: Jogador[] = [];
+
+        for (let i = 0; i < participantes.length; i += 2) {
+            const a = participantes[i];
+            const b = participantes[i + 1];
+
+            if (b === undefined) {
+                log.push(`${a.nome} avança direto (sem adversário).`);
+                vencedores.push(a);
+                continue;
+            }
+            
+            a.limparEfeitos();
+            b.limparEfeitos();
+            this.conduzirDuelo(a.id, b.id, true, limiteRodadas); // a luta acontece, mas o relato dela não entra no log
+            const vencedor = this.definirVencedor(a, b);
+            log.push(`${a.nome} x ${b.nome} → ${vencedor.nome} avança`);
+            vencedores.push(vencedor);
+        }
+
+        participantes = vencedores;
+        fase++;
+    }
+
+    log.push(`${participantes[0].nome} é o campeão do torneio!`);
+    return log;
+}
+
+
+private definirVencedor(a: Jogador, b: Jogador): Jogador {
+    if (!b.estaVivo()) return a;
+    if (!a.estaVivo()) return b;
+    return b.vida > a.vida ? b : a;
+}
+
     recuperarMana(id: number, valor: number): void {
         const jogador = this.consultar(id);
         if (!(jogador instanceof Mago)) {

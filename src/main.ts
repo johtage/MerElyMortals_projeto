@@ -653,3 +653,37 @@ btnMudarDupla.addEventListener("click", () => {
 btnOutroModo.addEventListener("click", () => {
     mostrarTela("tela-preparar-batalha");
 });
+
+// --- MODO TORNEIO ---
+const torneioLogEl = document.querySelector<HTMLDivElement>("#torneio-log")!;
+const torneioCampeaoEl = document.querySelector<HTMLDivElement>("#torneio-campeao")!;
+
+document.querySelector("#btn-modo-torneio")!.addEventListener("click", () => {
+    // todos começam o torneio com vida cheia e sem efeitos
+    for (const id of idsSalvos) {
+        const j = jogo.consultar(id);
+        if (j) jogo.reviver(j);
+    }
+
+    torneioLogEl.innerHTML = "";
+    torneioCampeaoEl.classList.add("oculto");
+    torneioCampeaoEl.textContent = "";
+
+    try {
+        const relatos = jogo.torneio();
+
+        for (const linha of relatos) {
+            const div = document.createElement("div");
+            const ehDestaque = linha.startsWith("---") || linha.includes("campeão");
+            div.className = ehDestaque ? "log-item vitoria" : "log-item";
+            div.textContent = linha;
+            torneioLogEl.appendChild(div);
+        }
+
+        torneioCampeaoEl.textContent = relatos[relatos.length - 1];
+        torneioCampeaoEl.classList.remove("oculto");
+        mostrarTela("tela-torneio");
+    } catch (erro) {
+        msgPrepararEl.textContent = erro instanceof Error ? erro.message : "Erro ao iniciar o torneio.";
+    }
+});

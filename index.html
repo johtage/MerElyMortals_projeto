@@ -10,7 +10,7 @@
     <div class="ceu-atmosferico" aria-hidden="true"></div>
 
     <main class="palco">
-        <!-- TELA INICIAL (ESTILO REDD) -->
+        <!-- TELA INICIAL  -->
         <section id="tela-inicio" class="tela tela-inicial ativa">
             <div class="cabecalho-jogo">
                 <span class="subtitulo-topo">A Jornada de</span>
@@ -21,7 +21,7 @@
                 <button type="button" id="btn-ir-cadastro" class="btn-redd destaque">Cadastrar Jogador</button>
                 <button type="button" id="btn-ir-batalha" class="btn-redd">Iniciar Batalha</button>
                 <button type="button" id="btn-ir-listar" class="btn-redd">Listar Jogadores</button>
-                <button type="button" id="btn-ir-mais-forte" class="btn-redd">Ver Placar</button>
+                <button type="button" id="btn-ir-mais-forte" class="btn-redd">Ver Mais Vitorioso </button>
                 <button type="button" id="btn-ir-contar-vivos" class="btn-redd">Contar Jogadores</button>
             </nav>
         </section>
@@ -87,7 +87,7 @@
             <div id="conteudo-mais-forte" class="caixa-info"></div>
         </section>
 
-        <!-- TELA CONTAR VIVOS -->
+        <!-- TELA CONTAR JOGADORES -->
         <section id="tela-contar-vivos" class="tela">
             <div class="topo-tela">
                 <h2>Jogadores Vivos</h2>
@@ -120,6 +120,10 @@
 
             <h3 class="subtitulo-modos">Modos de Batalha</h3>
             <div class="botoes-modos">
+                <button type="button" id="btn-modo-torneio" class="btn-modo">
+                    <span>Torneio</span>
+                    <small>Todos os jogadores cadastrados lutam em chaves até sobrar um campeão</small>
+                </button>
                 <button type="button" id="btn-modo-turno" class="btn-modo">
                     <span>Duelo por Turnos</span>
                     <small>Avança um turno por vez</small>
@@ -182,6 +186,20 @@
             <div class="painel-log">
                 <h3>Registro de Ações e Efeitos</h3>
                 <div id="arena-log" class="arena-log"></div>
+            </div>
+        </section>
+        <!-- TELA DO TORNEIO -->
+         <section id="tela-torneio" class="tela">
+            <div class="topo-tela">
+                <h2>Torneio</h2>
+                <button type="button" class="btn-voltar" data-voltar="tela-preparar-batalha">Voltar</button>
+            </div>
+            
+            <div id="torneio-campeao" class="box-vencedor oculto"></div>
+            
+            <div class="painel-log">
+                <h3>Chaves e Resultados</h3>
+                <div id="torneio-log" class="arena-log"></div>
             </div>
         </section>
     </main>
