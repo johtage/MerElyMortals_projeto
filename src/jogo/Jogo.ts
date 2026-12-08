@@ -82,7 +82,11 @@ export class Jogo {
         const atacante = this.obterJogador(idAtacante);
         const adversario = this.obterJogador(idAdversario);
         this.validarDuelo(atacante, adversario);
-        return this.executarTurno(atacante, adversario, false);
+        const relato = this.executarTurno(atacante, adversario, false);
+        if(!adversario.estaVivo() && atacante.estaVivo()){
+            atacante.registrarVitorias();
+        }
+        return relato;
     }
 
     // ---------- Modo AUTOMÁTICO ----------
@@ -184,12 +188,30 @@ export class Jogo {
 
     private resumirResultado(a: Jogador, b: Jogador): string {
         if (a.estaVivo() && !b.estaVivo()) {
+            a.registrarVitorias
             return `${a.nome} venceu a batalha!`;
+            a.registrarVitorias();
         }
         if (b.estaVivo() && !a.estaVivo()) {
+            b.registrarVitorias();
             return `${b.nome} venceu a batalha!`;
+            b.registrarVitorias();
         }
         return "A batalha terminou sem vencedor (limite de rodadas atingido).";
+    }
+
+    public consultarMaisVitorioso(): Jogador | null {
+        let lider = null
+        for(const j of this._jogadores){
+            if(j.vitorias === 0){
+                continue;
+            }
+            if(lider === null || j.vitorias > lider.vitorias){
+                lider = j;
+            }
+        }
+        return lider;
+
     }
 }
 

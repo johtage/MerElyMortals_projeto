@@ -190,6 +190,7 @@ function renderizarPilha(): void {
     const jogadores = idsSalvos
         .map((id) => jogo.consultar(id))
         .filter((j): j is Jogador => j !== null)
+        // Maior ID primeiro no array + column-reverse no CSS => menor ID no topo visual da pilha
         .sort((a, b) => b.id - a.id);
 
     if (jogadores.length === 0) {
@@ -226,15 +227,15 @@ const conteudoMaisForteEl = document.querySelector<HTMLDivElement>("#conteudo-ma
 const conteudoContarVivosEl = document.querySelector<HTMLDivElement>("#conteudo-contar-vivos")!;
 
 function renderizarMaisForte(): void {
-    const forte = jogo.consultarMaisForte();
-    if (!forte) {
-        conteudoMaisForteEl.textContent = "Nenhum jogador vivo cadastrado.";
+    const campeao = jogo.consultarMaisVitorioso();
+    if (!campeao) {
+        conteudoMaisForteEl.textContent = "Nenhuma vitória registrada até o momento.";
         return;
     }
-    const nomeClasse = classesPorId.get(forte.id)?.nome ?? forte.constructor.name;
+    const nomeClasse = classesPorId.get(campeao.id)?.nome ?? campeao.constructor.name;
     conteudoMaisForteEl.innerHTML = `
-        <strong>${forte.nome}</strong> (ID #${forte.id})<br>
-        Classe: <strong>${nomeClasse}</strong> | Força de ataque: <strong>${forte.forcaAtaque}</strong>
+        <strong>${campeao.nome}</strong> (ID #${campeao.id})<br>
+        Classe: <strong>${nomeClasse}</strong> | Vitórias: <strong>${campeao.vitorias}</strong>
     `;
 }
 

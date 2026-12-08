@@ -5,7 +5,8 @@ export class Jogador{
     private _vida: number;
     private _forcaAtaque: number;
     private _efeitos: Efeito[] = [];
-
+    private _vitorias: number = 0;
+    private _derrotas: number = 0;
 
     constructor(id: number, nome: string, vida: number, forcaAtaque: number){
     // validacoes de entrada 
@@ -39,6 +40,12 @@ export class Jogador{
     get forcaAtaque(): number{
         return this._forcaAtaque
     }
+    
+    get vitorias(): number{
+        return this._vitorias
+    }
+
+
 
 
 //libera alteracao no atributo nome, se for válido
@@ -139,6 +146,10 @@ export class Jogador{
         const vidaAntes = alvo.vida;
         this.atacar(alvo);
         return `${this.nome} atacou ${alvo.nome} e causou ${vidaAntes - alvo.vida} de dano.`;
+    }
+
+    registrarVitorias(): number{
+        return this._vitorias += 1;
     }
 }
 
