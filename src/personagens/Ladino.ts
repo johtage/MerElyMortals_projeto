@@ -1,5 +1,5 @@
-import { Jogador } from "./Jogador";
-import { Sangramento } from "../efeitos/Sangramento";
+import { Jogador } from "./Jogador.js";
+import { Sangramento } from "../efeitos/Sangramento.js";
 
 export class Ladino extends Jogador{
     private static readonly CHANCE_SANGRAMENTO: number = 0.4;

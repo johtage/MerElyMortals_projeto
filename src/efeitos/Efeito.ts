@@ -1,4 +1,4 @@
-import type { Jogador } from "../personagens/Jogador";
+import type { Jogador } from "../personagens/Jogador.js";
 
 export class Efeito{
     private _nome: string;

@@ -1,6 +1,6 @@
-import { Jogador } from "./Jogador";
-import { Amedrontar } from "../efeitos/Amedrontar";
-import { Corrupcao } from "../efeitos/Corrupcao";
+import { Jogador } from "./Jogador.js";
+import { Amedrontar } from "../efeitos/Amedrontar.js";
+import { Corrupcao } from "../efeitos/Corrupcao.js";
 
 export class Majin extends Jogador{
     private static readonly CHANCE: number = 0.3; 

@@ -1,5 +1,5 @@
-import { Efeito } from "./Efeito";
-import { Jogador } from "../personagens/Jogador";
+import { Efeito } from "./Efeito.js";
+import { Jogador } from "../personagens/Jogador.js";
 
 export class Sangramento extends Efeito{
     private static readonly DANO: number = 5;

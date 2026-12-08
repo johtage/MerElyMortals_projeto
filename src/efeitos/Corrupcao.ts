@@ -1,5 +1,5 @@
-import { Efeito } from "./Efeito"
-import type { Jogador } from "../personagens/Jogador"
+import { Efeito } from "./Efeito.js"
+import type { Jogador } from "../personagens/Jogador.js"
 
 export class Corrupcao extends Efeito{
     private static readonly FATOR: number = 0.4;

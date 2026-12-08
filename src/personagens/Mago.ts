@@ -1,4 +1,4 @@
-import {Jogador} from "./Jogador";
+import {Jogador} from "./Jogador.js";
 
 export class Mago extends Jogador{
     private _mana: number;
