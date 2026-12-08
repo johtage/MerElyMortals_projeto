@@ -7,16 +7,46 @@
     <title>Arena de Batalha 2.0</title>
     <link rel="stylesheet" href="styles/style.css">
 </head>
-<body>
 
+<body>
     <header>
-        <h1>Arena de Batalha 2.0</h1>
-        <p>Prepare-se para a batalha!</p>
+        <h1>ARENA DE BATALHA 2.0</h1>
+        <p>Prepare-se para o combate!</p>
     </header>
 
     <main>
-        <h2>Bem-vindo à Arena</h2>
-        <p>O jogo está sendo desenvolvido.</p>
+        <section class="arena">
+            <h2>Escolha seus combatentes</h2>
+
+            <div class="personagens">
+                <article class="personagem" id="personagem-1">
+                    <h3>Combatente 1</h3>
+                    <p>Aguardando seleção...</p>
+                    <div class="vida">Vida: --</div>
+                </article>
+
+                <span class="versus">VS</span>
+
+                <article class="personagem" id="personagem-2">
+                    <h3>Combatente 2</h3>
+                    <p>Aguardando seleção...</p>
+                    <div class="vida">Vida: --</div>
+                </article>
+            </div>
+
+            <p class="status">Aguardando início da batalha...</p>
+
+            <div class="acoes">
+                <button id="btn-iniciar" disabled>Iniciar batalha</button>
+                <button id="btn-atacar" disabled>Atacar</button>
+                <button id="btn-defender" disabled>Defender</button>
+            </div>
+
+            <section class="historico">
+                <h2>Histórico da batalha</h2>
+                <p>Aguardando os primeiros movimentos...</p>
+            </section>
+        </section>
     </main>
 
     <script type="module" src="dist/main.js"></script>
